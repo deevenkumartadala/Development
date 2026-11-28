@@ -39,12 +39,13 @@ let totalInventoryValue=productTotalValue.reduce((total,product)=>total+product.
 console.log(totalInventoryValue);
 
 'PartG'
-let mostExpensiveProduct=products.reduce(function(total,product){
-	if(total<product.price){
-		total=product.price;
+let mostExpensiveProductPrice=products.reduce(function(productPrice,product){
+	if (product.price>productPrice){
+		productPrice=product.price;
 	}
-	return product.price===total;
+	return productPrice;
 },0);
+let mostExpensiveProduct=products.find(product=>product.price===mostExpensiveProductPrice);
 console.log(mostExpensiveProduct);
 
 'PartH'
@@ -68,13 +69,11 @@ let students = [
 let above75=students.filter(student=>student.marks>75);
 let student92=students.find(student=>student.marks===92);
 let studentNames=students.map(student=>student.name);
-let averageMarks=students.reduce(function(total,student){
-	total+student.marks;
-},0);
+let totalMarks=students.reduce((total,student)=>total+student.marks,0);
 console.log(above75);
 console.log(student92);
 console.log(studentNames);
-console.log(averageMarks);
+console.log(totalMarks/students.length);
 
 'Challenge2'
 let employees=[
@@ -85,11 +84,13 @@ let employees=[
 	{id:5,name:"Avinash",department:"IT",salary:52000}
 ];
 let iT=employees.filter(employee=>employee.department==="IT");
-let highestPaid=employees.reduce(function(high,employee){
+let highestPaidSalary=employees.reduce(function(high,employee){
 	if(high<employee.salary){
 		high=employee.salary;
 	}
+	return high;
 },0);
+let highestPaid=employees.find(employee=>employee.salary===highestPaidSalary);
 let totalSalaryExpenditure=employees.reduce((total,employee)=>total+employee.salary,0);
 let employeeNames=employees.map(employee=>employee.name);
 let employeeGreat30K=employees.filter(employee=>employee.salary>30000);
@@ -100,18 +101,25 @@ console.log(employeeNames);
 console.log(employeeGreat30K);
 
 'Challenge3'
-let updatedPrices=products.map(product=>product.price*1.1);
+let updatedPrices=products.map(product=>({
+	...products,
+	price:product.price*1.10
+}));
+console.log(updatedPrices);
 
 'Challenge4'
 let productsStock0=products.filter(product=>product.stock===0);
-let productsStock10to30=products.filter(product=>product.stock>10&&product.stock<30);
+let productsStock10to30=products.filter(product=>product.stock>=10&&product.stock<=30);
 console.log(productsStock0);
 console.log(productsStock10to30);
 console.log(totalStock);
 console.log(totalInventoryValue);
 
 'Challenge5'
-console.log(electronics);
-console.log(accessories);
-console.log(electronics.length);
-console.log(accessories.length);
+let categories=[...new Set(products.map(product=>product.category))];
+console.log(categories);
+let categoryCounts=products.reduce(function(counts,product){
+	counts[product.category]=(counts[product.category]||0)+1;
+	return counts;
+},{});
+console.log(categoryCounts);
